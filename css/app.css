@@ -349,3 +349,11 @@ button.cta { border: 0; width: 100%; cursor: pointer; }
 .photo-grid a, .photo-grid div { display: block; position: relative; color: #fff; text-decoration: none; }
 .photo-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
 .photo-grid span { position: absolute; left: 4px; right: 4px; bottom: 4px; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 6px; background: rgb(10 20 14 / 62%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* backup */
+.backup { gap: 12px; }
+.backup label.cta { cursor: pointer; }
+.warn-text { color: var(--check); font-weight: 600; }
+.restore-confirm { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--again-bg); }
+.confirm-row { display: flex; gap: 12px; align-items: center; }
+.cta.danger { background: var(--again); color: #fff; flex: 1; box-shadow: none; }

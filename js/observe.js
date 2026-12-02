@@ -27,6 +27,7 @@ export async function ownPhotos() {
   ownCache = map;
   return map;
 }
+export function resetOwnPhotos() { resetOwnCache(); }
 function resetOwnCache() {
   if (ownCache) for (const list of Object.values(ownCache)) for (const p of list) URL.revokeObjectURL(p.file);
   ownCache = null;

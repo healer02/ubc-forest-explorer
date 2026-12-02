@@ -6,6 +6,7 @@ import { masteryLevel, cardsBySpecies, LEVELS } from './scheduler.js';
 import { esc, firstPhoto } from './ui.js';
 import { APP_VERSION } from './ui.js';
 import { mapView } from './map.js';
+import { backupBlock, bindBackup } from './backup.js';
 
 function subtabs(active) {
   const t = [['', 'Species'], ['map', 'Map'], ['photos', 'My photos']];
@@ -79,11 +80,13 @@ export async function progressView(root, content, sub) {
     </header>
     ${subtabs('')}
     ${lists}
+    ${await backupBlock()}
     <section class="block about">
       <h2>About the levels</h2>
       <p>Mastered = both cards (photo and recall) spaced 3+ weeks apart. Familiar = 1+ week.</p>
-      <p class="small">Version ${APP_VERSION} · Your data is ${esc(storage)}. Backup export arrives in Step 6.</p>
+      <p class="small">Version ${APP_VERSION} · Your data is ${esc(storage)}.</p>
       <p class="small">Seed photos: iNaturalist and Wikimedia Commons contributors (CC0, CC BY, public domain); credits on each photo. Tree locations: UBC campus tree inventory.</p>
     </section>
   `;
+  bindBackup(root);
 }
