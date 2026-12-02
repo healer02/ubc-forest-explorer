@@ -1,12 +1,13 @@
 // Service worker: makes the app open and work offline on campus.
 // Bump VERSION whenever app files change so phones pick up the update.
-const VERSION = '0.5.0';
+const VERSION = '0.6.0';
 const SHELL = `ufe-shell-${VERSION}`;
 const PHOTOS = 'ufe-photos-v2';
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/content.js', 'js/ui.js', 'js/today.js', 'js/species.js', 'js/progress.js',
-  'js/scheduler.js', 'js/review.js', 'js/observe.js',
+  'js/scheduler.js', 'js/review.js', 'js/observe.js', 'js/map.js',
+  'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'data/trees.json',
   'data/species.json', 'data/photos.json', 'data/locations.json',
   'icons/icon-180.png', 'icons/icon-192.png',
 ];
