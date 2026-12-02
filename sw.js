@@ -1,8 +1,8 @@
 // Service worker: makes the app open and work offline on campus.
 // Bump VERSION whenever app files change so phones pick up the update.
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const SHELL = `ufe-shell-${VERSION}`;
-const PHOTOS = 'ufe-photos-v1';
+const PHOTOS = 'ufe-photos-v2';
 const SHELL_FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/app.css',
   'js/app.js', 'js/db.js', 'js/content.js', 'js/ui.js', 'js/today.js', 'js/species.js', 'js/progress.js',
@@ -22,7 +22,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     for (const key of await caches.keys()) {
-      if (key.startsWith('ufe-shell-') && key !== SHELL) await caches.delete(key);
+      if ((key.startsWith('ufe-shell-') && key !== SHELL) || (key.startsWith('ufe-photos-') && key !== PHOTOS)) await caches.delete(key);
     }
     await self.clients.claim();
   })());

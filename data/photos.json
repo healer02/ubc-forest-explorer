@@ -77,14 +77,6 @@
     "link": "https://www.inaturalist.org/observations/82629838"
    },
    {
-    "file": "photos/seed/pseudotsuga-menziesii/fruit-159321015.jpg",
-    "role": "fruit",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/95933995"
-   },
-   {
     "file": "photos/seed/pseudotsuga-menziesii/bark-580052883.jpg",
     "role": "bark",
     "source": "iNaturalist",
@@ -133,14 +125,6 @@
     "license": "CC0",
     "credit": "no rights reserved",
     "link": "https://www.inaturalist.org/observations/106090930"
-   },
-   {
-    "file": "photos/seed/tsuga-heterophylla/form-431808089.jpg",
-    "role": "form",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/242219897"
    }
   ],
   "abies-grandis": [
@@ -219,12 +203,12 @@
     "link": "https://www.inaturalist.org/observations/171491905"
    },
    {
-    "file": "photos/seed/callitropsis-nootkatensis/form-209967339.jpg",
+    "file": "photos/seed/callitropsis-nootkatensis/form-commons-v2-0.jpg",
     "role": "form",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) Lyrae, some rights reserved (CC BY)",
-    "link": "https://www.inaturalist.org/observations/123912197"
+    "source": "Wikimedia Commons",
+    "license": "CC BY 3.0",
+    "credit": "Crusier, CC BY 3.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Callitropsis_nootkatensis_Pendula.jpg"
    }
   ],
   "acer-circinatum": [
@@ -253,14 +237,6 @@
     "link": "https://www.inaturalist.org/observations/324413971"
    },
    {
-    "file": "photos/seed/acer-circinatum/form-587161063.jpg",
-    "role": "form",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/324413971"
-   },
-   {
     "file": "photos/seed/acer-circinatum/fruit-401375905.jpg",
     "role": "fruit",
     "source": "iNaturalist",
@@ -275,6 +251,14 @@
     "license": "CC0",
     "credit": "no rights reserved",
     "link": "https://www.inaturalist.org/observations/98667210"
+   },
+   {
+    "file": "photos/seed/acer-circinatum/form-commons-v2-9.jpg",
+    "role": "form",
+    "source": "Wikimedia Commons",
+    "license": "Public domain",
+    "credit": "NPS Photo, Public domain, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Vine_maples_in_front_of_the_historic_Longmire_Administration_Building._(3bd43687-0191-4004-91fa-9c717ddca2c3).jpeg"
    }
   ],
   "acer-macrophyllum": [
@@ -345,28 +329,20 @@
     "link": "https://www.inaturalist.org/observations/213178069"
    },
    {
-    "file": "photos/seed/cornus-nuttallii/leaf-135681332.jpg",
-    "role": "leaf",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/82655614"
-   },
-   {
-    "file": "photos/seed/cornus-nuttallii/fruit-231829089.jpg",
-    "role": "fruit",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) Justin Flint, some rights reserved (CC BY)",
-    "link": "https://www.inaturalist.org/observations/135881315"
-   },
-   {
     "file": "photos/seed/cornus-nuttallii/form-206987232.jpg",
     "role": "form",
     "source": "iNaturalist",
     "license": "CC BY",
     "credit": "(c) Trevor Van Loon, some rights reserved (CC BY)",
     "link": "https://www.inaturalist.org/observations/122263153"
+   },
+   {
+    "file": "photos/seed/cornus-nuttallii/leaf-commons-v2-1.jpg",
+    "role": "leaf",
+    "source": "Wikimedia Commons",
+    "license": "CC0",
+    "credit": "Chiara Coetzee from Menlo Park, CA, USA, CC0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Mountain_Dogwood_leaves_1_(3983918068).jpg"
    }
   ],
   "alnus-rubra": [
@@ -411,12 +387,12 @@
     "link": "https://www.inaturalist.org/observations/115792223"
    },
    {
-    "file": "photos/seed/alnus-rubra/form-631269803.jpg",
+    "file": "photos/seed/alnus-rubra/form-commons-v2-5.jpg",
     "role": "form",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) Aiva Noringseth, some rights reserved (CC BY)",
-    "link": "https://www.inaturalist.org/observations/346314043"
+    "source": "Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "credit": "Rosewoman from Seattle WA, USA, CC BY 2.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Red_alder,_Sunnyside_Blvd.jpg"
    }
   ],
   "arbutus-menziesii": [
@@ -493,14 +469,6 @@
     "license": "CC BY",
     "credit": "(c) J Straka, some rights reserved (CC BY)",
     "link": "https://www.inaturalist.org/observations/207406337"
-   },
-   {
-    "file": "photos/seed/quercus-garryana/form-366864915.jpg",
-    "role": "form",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) J Straka, some rights reserved (CC BY)",
-    "link": "https://www.inaturalist.org/observations/207406363"
    }
   ],
   "pinus-nigra": [
@@ -635,14 +603,6 @@
     "license": "CC BY",
     "credit": "(c) Dean Hester, some rights reserved (CC BY)",
     "link": "https://www.inaturalist.org/observations/259301734"
-   },
-   {
-    "file": "photos/seed/sequoiadendron-giganteum/form-234355751.jpg",
-    "role": "form",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) Jason Hernandez, some rights reserved (CC BY)",
-    "link": "https://www.inaturalist.org/observations/137241757"
    }
   ],
   "metasequoia-glyptostroboides": [
@@ -707,14 +667,6 @@
    {
     "file": "photos/seed/ginkgo-biloba/seasonal-250082872.jpg",
     "role": "seasonal",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) Samuele Papeschi, some rights reserved (CC BY)",
-    "link": "https://www.inaturalist.org/observations/145577104"
-   },
-   {
-    "file": "photos/seed/ginkgo-biloba/form-250082860.jpg",
-    "role": "form",
     "source": "iNaturalist",
     "license": "CC BY",
     "credit": "(c) Samuele Papeschi, some rights reserved (CC BY)",
@@ -803,14 +755,6 @@
     "license": "CC BY",
     "credit": "(c) Yoshihiro Tokue, some rights reserved (CC BY)",
     "link": "https://www.inaturalist.org/observations/254498287"
-   },
-   {
-    "file": "photos/seed/acer-palmatum/bark-208719558.jpg",
-    "role": "bark",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/123219933"
    }
   ],
   "acer-x-freemanii": [
@@ -831,24 +775,8 @@
     "link": "https://www.inaturalist.org/observations/414590074"
    },
    {
-    "file": "photos/seed/acer-x-freemanii/seasonal-11067959.jpg",
-    "role": "seasonal",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/8330845"
-   },
-   {
     "file": "photos/seed/acer-x-freemanii/bark-53732593.jpg",
     "role": "bark",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) Rob Foster, some rights reserved (CC BY)",
-    "link": "https://www.inaturalist.org/observations/34163535"
-   },
-   {
-    "file": "photos/seed/acer-x-freemanii/form-53732621.jpg",
-    "role": "form",
     "source": "iNaturalist",
     "license": "CC BY",
     "credit": "(c) Rob Foster, some rights reserved (CC BY)",
@@ -881,14 +809,6 @@
     "link": "https://www.inaturalist.org/observations/21726568"
    },
    {
-    "file": "photos/seed/prunus-serrulata/form-1197777.jpg",
-    "role": "form",
-    "source": "iNaturalist",
-    "license": "CC BY",
-    "credit": "(c) Jon Sullivan, some rights reserved (CC BY)",
-    "link": "http://naturewatch.org.nz/observations/416783"
-   },
-   {
     "file": "photos/seed/prunus-serrulata/bark-commons-9.jpg",
     "role": "bark",
     "source": "Wikimedia Commons",
@@ -903,6 +823,14 @@
     "license": "CC BY 2.5",
     "credit": "Marie-Lan Nguyen, CC BY 2.5, via Wikimedia Commons",
     "link": "https://commons.wikimedia.org/wiki/File:Prunus_serrulata_Kanzan_blossom_Jardin_des_Plantes_2013-04-21.jpg"
+   },
+   {
+    "file": "photos/seed/prunus-serrulata/form-commons-v2-5.jpg",
+    "role": "form",
+    "source": "Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "credit": "Mafo, CC BY 4.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Kwitn%C4%85ce_drzewo_na_ul._Moniuszki_w_%C5%81odzi.jpg"
    }
   ],
   "quercus-rubra": [
@@ -973,20 +901,20 @@
     "link": "https://www.inaturalist.org/observations/415557393"
    },
    {
-    "file": "photos/seed/cercidiphyllum-japonicum/form-375461077.jpg",
-    "role": "form",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/212461990"
-   },
-   {
     "file": "photos/seed/cercidiphyllum-japonicum/bark-23158137.jpg",
     "role": "bark",
     "source": "iNaturalist",
     "license": "CC BY",
     "credit": "(c) Marco Mussita, some rights reserved (CC BY)",
     "link": "https://www.inaturalist.org/observations/15439680"
+   },
+   {
+    "file": "photos/seed/cercidiphyllum-japonicum/form-commons-v2-2.jpg",
+    "role": "form",
+    "source": "Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "credit": "Shuvaev, CC BY 4.0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Cercidiphyllum_japonicum_in_the_Morris_Arboretum_06.jpg"
    }
   ],
   "cornus-kousa": [
@@ -1049,14 +977,6 @@
     "link": "https://www.inaturalist.org/observations/46789279"
    },
    {
-    "file": "photos/seed/liquidambar-styraciflua/leaf-71676020.jpg",
-    "role": "leaf",
-    "source": "iNaturalist",
-    "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/45207540"
-   },
-   {
     "file": "photos/seed/liquidambar-styraciflua/seasonal-101130166.jpg",
     "role": "seasonal",
     "source": "iNaturalist",
@@ -1081,12 +1001,12 @@
     "link": "https://www.inaturalist.org/observations/37080564"
    },
    {
-    "file": "photos/seed/liquidambar-styraciflua/form-commons-1.jpg",
+    "file": "photos/seed/liquidambar-styraciflua/form-commons-v2-7.jpg",
     "role": "form",
     "source": "Wikimedia Commons",
-    "license": "CC BY 3.0",
-    "credit": "Jean-Pol GRANDMONT, CC BY 3.0, via Wikimedia Commons",
-    "link": "https://commons.wikimedia.org/wiki/File:Liquidambar_styraciflua_-_La_Hulpe_(1).JPG"
+    "license": "CC0",
+    "credit": "AnRo0002, CC0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:20141023Liquidambar_styraciflua.jpg"
    }
   ],
   "platanus-x-hispanica": [
@@ -1157,12 +1077,12 @@
     "link": "https://www.inaturalist.org/observations/145384204"
    },
    {
-    "file": "photos/seed/ilex-aquifolium/form-177396797.jpg",
+    "file": "photos/seed/ilex-aquifolium/form-commons-v2-6.jpg",
     "role": "form",
-    "source": "iNaturalist",
+    "source": "Wikimedia Commons",
     "license": "CC0",
-    "credit": "no rights reserved",
-    "link": "https://www.inaturalist.org/observations/105695127"
+    "credit": "Karelj, CC0, via Wikimedia Commons",
+    "link": "https://commons.wikimedia.org/wiki/File:Ilex_aquifolium_Prague_BG_2016_2.jpg"
    }
   ]
  }

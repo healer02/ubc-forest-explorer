@@ -79,6 +79,10 @@ export async function speciesView(root, content, id, section) {
       ${story('design', 'Design use or misuse', s.design)}
       ${story('ecology', 'Ecology', s.ecology)}
       ${story('controversy', 'Controversy', s.controversy, 'controversy')}
+      ${(s.controversy_points || []).length ? `<div class="vitem points">
+        <h3>Two points to weigh</h3>
+        ${s.controversy_points.map((p, i) => `<div class="point"><p>${esc(p.text)}</p>${vbtn(`controversy_points.${i}`)}</div>`).join('')}
+      </div>` : ''}
       ${story('tour_point', 'Tour talking point', s.tour_point)}
     </section>
 

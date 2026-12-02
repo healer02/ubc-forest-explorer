@@ -1,15 +1,12 @@
 // Review session: photo cards (name the tree) and reverse cards (recall its
 // 3 ID features), rated Again / Hard / Good / Easy.
 import { get, put } from './db.js';
-import { featureLabel, GROUP_LABEL } from './content.js';
-import { studyPlan, newCard, schedule, intervalLabel, countIntroduced, SESSION_MAX } from './scheduler.js';
+import { featureLabel } from './content.js';
+import { studyPlan, newCard, schedule, countIntroduced, SESSION_MAX } from './scheduler.js';
 import { esc } from './ui.js';
 
 const QUIZ_ROLES = ['leaf', 'bark', 'form'];
 const ROLE_LABEL = { leaf: 'Leaf', bark: 'Bark', form: 'Form', flower: 'Flower', fruit: 'Fruit', seasonal: 'Seasonal' };
-const RATINGS = [
-  ['again', 'Again'], ['hard', 'Hard'], ['good', 'Good'], ['easy', 'Easy'],
-];
 
 // ---------- answer checking ----------
 const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
@@ -104,7 +101,7 @@ export async function reviewView(root, content) {
     const s = content.byId.get(item.card.speciesId);
     if (!s) return next();
     const pos = `${tally.done + 1} of ${tally.done + queue.length + 1}`;
-    if (item.card.kind === 'reverse') showReverse(root, content, s, item, onRated, pos);
+    if (item.card.kind === 'reverse') showRecall(root, content, s, item, onRated, pos);
     else showPhoto(root, content, s, item, onRated, pos);
     window.scrollTo(0, 0);
   };
@@ -133,7 +130,7 @@ export async function reviewView(root, content) {
       await put('cards', rev);
     }
     tally.done++;
-    if (after.kind === 'photo' && typeof extra.correct === 'boolean') {
+    if (typeof extra.correct === 'boolean') {
       tally.photoAsked++;
       if (extra.correct) tally.photoRight++;
     }
@@ -155,27 +152,30 @@ function header(item, label, pos) {
   </div>`;
 }
 
-function ratingBar(card) {
-  return `<div class="rate-bar" role="group" aria-label="How well did you know it?">
-    ${RATINGS.map(([r, label]) => `<button type="button" class="rate rate-${r}" data-rate="${r}">
-      <b>${label}</b><small>${esc(intervalLabel(card, r))}</small></button>`).join('')}
+// After every answer: correct = Good, wrong = Again, scheduled automatically.
+// When you were right, "I knew it well" schedules it as Easy instead.
+function nextBar(correct) {
+  return `<div class="rate-bar next-bar">
+    ${correct ? '<button type="button" class="linkish easy-link" data-rate="easy">I knew it well</button>' : ''}
+    <button type="button" class="cta" data-rate="${correct ? 'good' : 'again'}">Next</button>
   </div>`;
 }
 
-function featuresList(s) {
-  return `<ul class="feat-list">${s.id_features.map((f) => `
-    <li><b>${esc(featureLabel(f.type, s.group))}</b> ${esc(f.text)}</li>`).join('')}</ul>`;
-}
-
-function bindRating(root, item, onRated, extra, suggested) {
-  const bar = root.querySelector('.rate-bar');
-  if (suggested) bar.querySelector(`[data-rate="${suggested}"]`)?.classList.add('suggested');
+function bindNext(root, item, onRated, extra) {
+  const bar = root.querySelector('.next-bar');
   bar.addEventListener('click', (e) => {
     const b = e.target.closest('[data-rate]');
     if (!b) return;
     bar.querySelectorAll('button').forEach((x) => { x.disabled = true; });
     onRated(item, b.dataset.rate, extra);
   });
+}
+
+function verdict(correct, rightLabel, yours) {
+  return `<div class="result ${correct ? 'right' : 'wrong'}">
+    <p class="verdict">${correct ? '✓ Correct' : `✗ Not quite${yours ? `: you said “${esc(yours)}”` : ''}`}</p>
+    ${rightLabel}
+  </div>`;
 }
 
 // ----- photo card -----
@@ -197,26 +197,18 @@ function showPhoto(root, content, s, item, onRated, pos) {
   `;
   const area = root.querySelector('.answer-area');
   const reveal = (picked, mode, typedText) => {
-    const correct = picked && picked.id === s.id;
+    const correct = !!picked && picked.id === s.id;
     const tell = picked && !correct
       ? s.lookalikes.find((l) => acceptedNames(picked).some((n) => norm(l.name).includes(n) || n.includes(norm(l.name))))
       : null;
     const yours = mode === 'type' ? (typedText || '') : (picked ? picked.common : '');
     area.innerHTML = `
-      <div class="result ${correct ? 'right' : 'wrong'}">
-        <p class="verdict">${correct ? '✓ Correct' : `✗ Not quite${yours ? `: you said “${esc(yours)}”` : ''}`}</p>
-        <h2>${esc(s.common)}</h2>
-        <p class="latin">${esc(s.botanical)}</p>
-      </div>
+      ${verdict(correct, `<h2>${esc(s.common)}</h2><p class="latin">${esc(s.botanical)}</p>`, yours)}
       ${tell ? `<div class="tell"><h3>Telling it from ${esc(picked.common)}</h3><p>${esc(tell.text)}</p></div>` : ''}
-      <div class="reveal"><h3>Key ID features</h3>${featuresList(s)}</div>
       ${photo ? `<p class="credit">Photo: ${esc(photo.credit === 'no rights reserved' ? 'CC0' : photo.credit)} · ${esc(photo.source)}</p>` : ''}
-      ${ratingBar(item.card)}
+      ${nextBar(correct)}
     `;
-    bindRating(root, item, onRated,
-      { correct, answer: yours || null, mode, photo: photo && photo.file },
-      correct ? 'good' : 'again');
-    area.querySelector('.result').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    bindNext(root, item, onRated, { correct, answer: yours || null, mode, photo: photo && photo.file });
   };
 
   area.addEventListener('click', (e) => {
@@ -251,27 +243,90 @@ function showPhoto(root, content, s, item, onRated, pos) {
   });
 }
 
-// ----- reverse card -----
-function showReverse(root, content, s, item, onRated, pos) {
+// ----- recall card: three multiple-choice formats, picked at random -----
+// Statements come from the species' 3 key ID features. Names inside a
+// statement are hidden as "this tree" so the text doesn't give the answer away.
+function mask(text, sp) {
+  let t = text;
+  const [genus, epithet] = sp.botanical.replace(' × ', ' x ').split(' ').filter((w) => w !== 'x');
+  for (const n of [sp.common, sp.botanical, genus, epithet, sp.common.replace(/\s*\(.*?\)\s*/g, ' ').trim()]) {
+    if (n && n.length > 3) t = t.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), 'this tree');
+  }
+  // drop asides such as "(hence 'heterophylla', ...)" that would give the name away
+  return t.replace(/\s*\([^)]*this tree[^)]*\)/g, '');
+}
+
+function distractorSpecies(s, content, n) {
+  const ids = [];
+  for (const id of shuffle(lookalikeIds(s, content))) if (ids.length < n) ids.push(id);
+  for (const o of shuffle(content.species.filter((o) => o.group === s.group && o.id !== s.id))) if (ids.length < n && !ids.includes(o.id)) ids.push(o.id);
+  for (const o of shuffle(content.species.filter((o) => o.id !== s.id))) if (ids.length < n && !ids.includes(o.id)) ids.push(o.id);
+  return ids.map((id) => content.byId.get(id));
+}
+
+// A feature of `other` of the same type as `type` if it has one, else any of its features.
+function featureLike(other, type) {
+  const same = other.id_features.filter((f) => f.type === type && f.text);
+  const pool = same.length ? same : other.id_features.filter((f) => f.text);
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function showRecall(root, content, s, item, onRated, pos) {
+  const feats = s.id_features.filter((f) => f.text);
+  const feat = feats[Math.floor(Math.random() * feats.length)];
+  const formats = ['which-tree', 'true-false', 'which-feature'];
+  const format = formats[Math.floor(Math.random() * formats.length)];
+  const label = (f, sp) => `<b>${esc(featureLabel(f.type, sp.group))}</b> ${esc(mask(f.text, sp))}`;
+  let prompt, options, correctIdx, explain;
+
+  if (format === 'which-tree') {
+    const opts = shuffle([s, ...distractorSpecies(s, content, 3)]);
+    prompt = `<p class="q-kicker">Which tree is this?</p><blockquote class="statement">${label(feat, s)}</blockquote>`;
+    options = opts.map((o) => esc(o.common));
+    correctIdx = opts.indexOf(s);
+    explain = (i) => (i === correctIdx ? '' : `That statement describes <b>${esc(s.common)}</b>.`);
+  } else if (format === 'true-false') {
+    const isTrue = Math.random() < 0.5;
+    const other = distractorSpecies(s, content, 1)[0];
+    const f = isTrue ? feat : featureLike(other, feat.type);
+    prompt = `<p class="q-kicker">True or false? This describes <b>${esc(s.common)}</b>.</p><blockquote class="statement">${label(f, isTrue ? s : other)}</blockquote>`;
+    options = ['True', 'False'];
+    correctIdx = isTrue ? 0 : 1;
+    explain = () => (isTrue ? `True: that statement describes <b>${esc(s.common)}</b>.` : `False: that statement describes <b>${esc(other.common)}</b>.`);
+  } else {
+    const others = distractorSpecies(s, content, 3);
+    const rows = shuffle([{ sp: s, f: feat }, ...others.map((o) => ({ sp: o, f: featureLike(o, feat.type) }))])
+      .filter((r, i, a) => a.findIndex((x) => x.f.text === r.f.text) === i);
+    prompt = `<p class="q-kicker">Which of these belongs to <b>${esc(s.common)}</b>?</p>`;
+    options = rows.map((r) => label(r.f, r.sp));
+    correctIdx = rows.findIndex((r) => r.sp.id === s.id);
+    explain = (i) => (i === correctIdx ? '' : `The one you picked describes <b>${esc(rows[i].sp.common)}</b>.`);
+  }
+
   root.innerHTML = `
-    ${header(item, 'Recall the 3 features', pos)}
-    <div class="reverse-card">
-      <h2>${esc(s.common)}</h2>
-      <p class="latin">${esc(s.botanical)}</p>
-      <p class="tags"><span class="tag">${esc(GROUP_LABEL[s.group] || s.group)}</span></p>
-      <p class="prompt">Say them out loud or in your head. Think leaf, bark, form, flower or fruit, and a seasonal cue.</p>
-    </div>
+    ${header(item, 'Recall', pos)}
+    <div class="recall-card">${prompt}</div>
     <div class="answer-area">
-      <button type="button" class="cta" data-act="show">Show the features</button>
+      <div class="${format === 'true-false' ? 'choices' : 'choices stack'}">
+        ${options.map((o, i) => `<button type="button" class="choice ${format === 'which-feature' ? 'text-choice' : ''}" data-i="${i}">${o}</button>`).join('')}
+      </div>
     </div>`;
   const area = root.querySelector('.answer-area');
-  area.querySelector('[data-act="show"]').addEventListener('click', () => {
-    const photo = (content.photos[s.id] || [])[0];
-    area.innerHTML = `
-      <div class="reveal">${featuresList(s)}</div>
-      ${photo ? `<img class="reveal-photo" src="${esc(photo.file)}" alt="${esc(s.common)}">` : ''}
-      ${ratingBar(item.card)}`;
-    bindRating(root, item, onRated, { mode: 'recall' }, null);
+  area.addEventListener('click', (e) => {
+    const b = e.target.closest('.choice');
+    if (!b || b.disabled) return;
+    const i = Number(b.dataset.i);
+    const correct = i === correctIdx;
+    area.querySelectorAll('.choice').forEach((x, j) => {
+      x.disabled = true;
+      if (j === correctIdx) x.classList.add('is-right');
+      else if (j === i) x.classList.add('is-wrong');
+    });
+    const note = explain(i);
+    area.insertAdjacentHTML('beforeend', `
+      ${verdict(correct, note ? `<p>${note}</p>` : '')}
+      ${nextBar(correct)}`);
+    bindNext(root, item, onRated, { correct, answer: b.textContent.trim().slice(0, 120), mode: format });
   });
 }
 
@@ -293,7 +348,7 @@ function finished(root, content, tally) {
     <header class="page-head"><p class="eyebrow">Session complete</p><h1>Done for today</h1></header>
     <div class="placeholder">
       <p><b>${tally.done}</b> ${tally.done === 1 ? 'card' : 'cards'} reviewed.</p>
-      ${tally.photoAsked ? `<p>Named <b>${tally.photoRight} of ${tally.photoAsked}</b> photos correctly.</p>` : ''}
+      ${tally.photoAsked ? `<p><b>${tally.photoRight} of ${tally.photoAsked}</b> answers correct.</p>` : ''}
       ${tally.newNames.length ? `<p>New today: ${tally.newNames.map(esc).join(', ')}.</p>` : ''}
       <a class="cta" href="#/today">Back to Today</a>
     </div>`;

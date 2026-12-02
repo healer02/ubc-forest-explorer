@@ -52,11 +52,15 @@ export async function todayView(root, content) {
       </div>
     </a>
 
-    <a class="card cv" href="#/species/${esc(cv.id)}/controversy">
-      <p class="eyebrow">Today's controversy · ${esc(cv.common)}</p>
+    <section class="card cv">
+      <p class="eyebrow">Today's controversy · <a href="#/species/${esc(cv.id)}/controversy">${esc(cv.common)}</a></p>
       <p class="cv-text">${esc(cv.controversy.text)}</p>
       ${cvItem ? checkChip(isVerified(vmap, cvItem)) : ''}
-    </a>
+      ${(cv.controversy_points || []).length ? `<details class="cv-points">
+        <summary>Think first, then show 2 points</summary>
+        <ul>${cv.controversy_points.map((p) => `<li>${esc(p.text)}</li>`).join('')}</ul>
+      </details>` : ''}
+    </section>
 
     <div class="cta-wrap">
       ${st.session

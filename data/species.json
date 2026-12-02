@@ -61,7 +61,17 @@
    "tour_point": {
     "text": "BC's official tree and by far the most common tree on campus (about 1 in 8 identified trees, above the 10% single-species guideline often used for urban forests). A cultural keystone for Coast Salish peoples, including the Musqueam, on whose land UBC stands: bark, wood and roots for canoes, houses, clothing and baskets.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Keep planting: it is native, culturally central and long-lived, and still does well on moist, shaded sites.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Rethink hot, paved sites: drought-stressed redcedars thin and die back at the top; more drought-tolerant trees may suit those spots better.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "pseudotsuga-menziesii",
@@ -117,7 +127,17 @@
    "tour_point": {
     "text": "Not a true fir, hence the hyphen: the genus name Pseudotsuga means 'false hemlock'. The species name honours Archibald Menzies; the common name honours David Douglas.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Protect: old-growth stands hold large carbon stores, rare habitat and cultural values that take centuries to replace.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Harvest: forestry jobs and communities depend on logging, so the debate is usually about how much and where, not all or nothing.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "tsuga-heterophylla",
@@ -173,7 +193,8 @@
    "tour_point": {
     "text": "Look for the nodding top: a quick way to pick hemlock out of a skyline of conifers. Washington's state tree.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": []
   },
   {
    "id": "abies-grandis",
@@ -224,7 +245,8 @@
    "tour_point": {
     "text": "Pair it with Douglas-fir: same 'fir' name, different genus. Crush a needle and smell the citrus.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": []
   },
   {
    "id": "callitropsis-nootkatensis",
@@ -275,7 +297,17 @@
    "tour_point": {
     "text": "Hands-on test: stroke the foliage backward. Redcedar feels smooth, yellow-cedar feels prickly. Then ask the group which genus name they would put on the sign.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "DNA studies place it close to the true cypresses, which is why some botanists now call it Cupressus nootkatensis.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Others keep it in its own genus because of its distinct features, and nursery labels often still say Chamaecyparis.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "acer-circinatum",
@@ -326,7 +358,8 @@
    "tour_point": {
     "text": "The most-planted native broadleaf on campus (about 415 trees). 'Circinatum' refers to the rounded leaves. Ask: why use this instead of a Japanese maple?",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": []
   },
   {
    "id": "acer-macrophyllum",
@@ -382,7 +415,17 @@
    "tour_point": {
     "text": "Often said to have the largest leaves of any maple. Its sap can be tapped for syrup.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Studies in Washington have linked more dieback to hotter, drier and more developed sites.",
+     "status": "needs_check"
+    },
+    {
+     "text": "If dieback spreads, the region loses a main host for the canopy mosses and ferns that make these trees ecologically special.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "cornus-nuttallii",
@@ -443,7 +486,17 @@
    "tour_point": {
     "text": "BC's floral emblem. What look like petals are bracts: count them and compare with a kousa dogwood nearby.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Keep the native: it is BC's floral emblem and supports local wildlife, and anthracnose is milder in sunny, airy sites.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Switch: kousa and hybrids resist the disease better in urban sites, at the cost of losing a native species.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "alnus-rubra",
@@ -494,7 +547,17 @@
    "tour_point": {
     "text": "Scratch test: the inner bark turns orange, the 'red' in red alder. Its wood is a traditional choice for smoking salmon.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Then: in conifer plantations alder competed with seedlings, so it was cut or sprayed.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Now: its nitrogen fixing benefits soils and the conifers that follow, and alder wood is used for furniture.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "arbutus-menziesii",
@@ -545,7 +608,8 @@
    "tour_point": {
     "text": "Often described as Canada's only native broadleaf evergreen tree. Invite people to touch the cool, smooth bark.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": []
   },
   {
    "id": "quercus-garryana",
@@ -596,7 +660,17 @@
    "tour_point": {
     "text": "BC's only native oak. South Commons holds 17 of the 21 on campus.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Yes: it is native to BC, and planting it keeps a rare tree visible and supports insects that use oaks.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Not quite: it does not grow naturally on Point Grey, so it is a regional native here rather than a local one.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "pinus-nigra",
@@ -652,7 +726,8 @@
    "tour_point": {
     "text": "Count needles per bundle: 2 (Austrian, Scots, shore pine), 3 (ponderosa), 5 (western white pine). The most common non-native conifer on campus.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": []
   },
   {
    "id": "cedrus-deodara",
@@ -708,7 +783,17 @@
    "tour_point": {
     "text": "Meet a true cedar, then walk to a western redcedar and compare. 'Deodar' comes from Sanskrit 'devadaru', timber of the gods.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Botanically, only Cedrus (pine family) is a true cedar; redcedar and yellow-cedar are in the cypress family.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Common names follow tradition and trade; writing 'redcedar' as one word or with a hyphen is the convention that signals 'not a true cedar'.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "sequoiadendron-giganteum",
@@ -764,7 +849,17 @@
    "tour_point": {
     "text": "The largest tree on Earth by volume. Press the spongy bark. Campus's biggest recorded is near the First Nations Garden.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "For: planting widely spreads the risk, and giant sequoias grow well in BC's climate.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Against: trees outside the native range don't conserve the Sierra Nevada groves or their ecosystem; protecting groves from severe fire matters more.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "metasequoia-glyptostroboides",
@@ -820,7 +915,17 @@
    "tour_point": {
     "text": "A 'living fossil' and a conifer that drops its needles every fall. Point to the armpits under the branches.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Helps: garden trees keep the species alive and could supply seed if wild populations decline.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Limits: many garden trees trace back to a small number of 1940s seed collections, so they carry only part of the wild genetic diversity.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "ginkgo-biloba",
@@ -865,7 +970,17 @@
    "tour_point": {
     "text": "Neither a conifer nor a flowering tree. The campus inventory even mislabels it 'Angiosperm' on several records, which makes a nice data-quality story.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "For male-only planting: no smelly, messy seeds on sidewalks, the most common complaint about ginkgo.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Against: all-male plantings release pollen, and critics argue one-sex planting adds to urban pollen loads.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "acer-platanoides",
@@ -926,7 +1041,17 @@
    "tour_point": {
     "text": "Snap a leaf stalk: milky sap. The most common non-native broadleaf on campus (about 406 trees).",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Stop planting: it spreads into forests elsewhere and casts dense shade; other tough street trees are available.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Keep existing trees: they tolerate poor urban soils and already provide canopy that would take decades to replace.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "acer-palmatum",
@@ -977,7 +1102,17 @@
    "tour_point": {
     "text": "Campus has red-leaved 'Atropurpureum', lace-leaf 'Dissectum' and coral-bark 'Sangokaku', all one species.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Native vine maple gives a similar layered form and fall colour and supports local insects.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Japanese maple offers far more cultivar choice in colour, size and leaf shape for small designed spaces.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "acer-x-freemanii",
@@ -1033,7 +1168,17 @@
    "tour_point": {
     "text": "A hybrid of two eastern maples. Use it to introduce the 10-20-30 diversity guideline with real UBC numbers.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Risk: a maple pest such as the Asian longhorned beetle could remove more than a fifth of campus trees at once.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Response: diversity guidelines favour planting other genera for new trees rather than removing healthy maples.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "prunus-serrulata",
@@ -1089,7 +1234,17 @@
    "tour_point": {
     "text": "Read the bark: horizontal lenticel stripes identify cherries year-round, even in winter.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Worth it: cherry blossom draws people outdoors in spring and is a cultural landmark in Vancouver.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Not worth it: short-lived, disease-prone trees need more frequent replacement, and longer-lived trees give more shade over the decades.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "quercus-rubra",
@@ -1145,7 +1300,8 @@
    "tour_point": {
     "text": "Bristle tips mean red oak group. Walk from a red oak to a Garry oak to compare the two groups.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": []
   },
   {
    "id": "cercidiphyllum-japonicum",
@@ -1196,7 +1352,8 @@
    "tour_point": {
     "text": "The name means 'Cercis-leaf'. In October, sniff the fallen leaves for burnt sugar. University Boulevard is lined with them.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": []
   },
   {
    "id": "cornus-kousa",
@@ -1252,7 +1409,17 @@
    "tour_point": {
     "text": "Taste test in September: the fruit is edible. The biggest campus cluster is near MacMillan.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "For kousa: it survives where Pacific dogwood often fails, so the dogwood look stays in the landscape.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Against: native plants generally support more local insects, and a native tells a local story.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "liquidambar-styraciflua",
@@ -1303,7 +1470,17 @@
    "tour_point": {
     "text": "Opposite or alternate? A star-shaped 'maple' with alternate leaves is a sweetgum. The inventory also calls it 'alligator-wood'.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Fruitless 'Rotundiloba': no gumballs, so less slipping and raking.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Fruiting trees: the seeds feed some birds, and fruitless cultivars are clones, which narrows genetic variety.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "platanus-x-hispanica",
@@ -1359,7 +1536,17 @@
    "tour_point": {
     "text": "Pull off a leaf: the bud is hidden inside the hollow base of the stalk. A hybrid that became the street tree of many world cities.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Yes: it tolerates compaction, pollution and pruning better than most trees and grows into a large shade tree.",
+     "status": "needs_check"
+    },
+    {
+     "text": "No: planting so much of one hybrid concentrates pest risk (plane canker stain is spreading in Europe), and the hairs bother some people.",
+     "status": "needs_check"
+    }
+   ]
   },
   {
    "id": "ilex-aquifolium",
@@ -1415,7 +1602,17 @@
    "tour_point": {
     "text": "Compare spiny lower leaves with smoother upper leaves; research suggests browsing pressure influences how prickly holly leaves are.",
     "status": "needs_check"
-   }
+   },
+   "controversy_points": [
+    {
+     "text": "Pull it: birds spread the berries into forests, where holly forms dense thickets that shade out the native understory.",
+     "status": "needs_check"
+    },
+    {
+     "text": "Plant it (carefully): male plants produce no berries, so they can't spread by seed, and holly has a long tradition as holiday greenery.",
+     "status": "needs_check"
+    }
+   ]
   }
  ]
 }

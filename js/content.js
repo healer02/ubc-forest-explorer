@@ -50,6 +50,7 @@ export function checkItems(s, locations) {
   s.id_features.forEach((f, i) => add(`id_features.${i}`, f.text));
   s.lookalikes.forEach((l, i) => add(`lookalikes.${i}`, `${l.name}: ${l.text}`));
   for (const k of ['design', 'ecology', 'controversy', 'tour_point']) add(k, s[k].text);
+  (s.controversy_points || []).forEach((p, i) => add(`controversy_points.${i}`, p.text));
   const big = locations && locations[s.id] && locations[s.id].largest_needs_check;
   if (big) add('largest', largestText(big));
   return items;
