@@ -4,6 +4,7 @@ import { get, put } from './db.js';
 import { featureLabel } from './content.js';
 import { studyPlan, newCard, schedule, countIntroduced, SESSION_MAX } from './scheduler.js';
 import { esc } from './ui.js';
+import { ownPhotos } from './observe.js';
 
 const QUIZ_ROLES = ['leaf', 'bark', 'form'];
 const ROLE_LABEL = { leaf: 'Leaf', bark: 'Bark', form: 'Form', flower: 'Flower', fruit: 'Fruit', seasonal: 'Seasonal' };
@@ -73,14 +74,20 @@ function choicesFor(s, content) {
   return shuffle([s.id, ...picks]).map((id) => content.byId.get(id));
 }
 
-function pickPhoto(content, card) {
+const photoKey = (p) => p.key || p.file;
+
+// Your own photos are used about two times in three when you have one of the
+// right kind, so they gradually take over from the seed photos.
+function pickPhoto(content, card, own) {
+  const mine = (own[card.speciesId] || []).filter((p) => p.key !== card.lastPhoto);
+  if (mine.length && Math.random() < 0.67) return mine[Math.floor(Math.random() * mine.length)];
   const all = content.photos[card.speciesId] || [];
   const quiz = all.filter((p) => QUIZ_ROLES.includes(p.role));
   const pool = quiz.length ? quiz : all;
   // rotate leaf -> bark -> form across reviews, then pick a random photo of that role
   const roles = QUIZ_ROLES.filter((r) => pool.some((p) => p.role === r));
   const role = roles.length ? roles[card.reps % roles.length] : null;
-  const options = pool.filter((p) => !role || p.role === role).filter((p) => p.file !== card.lastPhoto);
+  const options = pool.filter((p) => !role || p.role === role).filter((p) => photoKey(p) !== card.lastPhoto);
   const list = options.length ? options : pool;
   return list[Math.floor(Math.random() * list.length)];
 }
@@ -88,6 +95,7 @@ function pickPhoto(content, card) {
 // ---------- the session ----------
 export async function reviewView(root, content) {
   const plan = await studyPlan(content);
+  const own = await ownPhotos();
   const queue = plan.due.map((card) => ({ card, isNew: false }));
   for (const s of plan.fresh) queue.push({ card: newCard(s.id, 'photo'), isNew: true });
   queue.splice(SESSION_MAX);
@@ -102,7 +110,7 @@ export async function reviewView(root, content) {
     if (!s) return next();
     const pos = `${tally.done + 1} of ${tally.done + queue.length + 1}`;
     if (item.card.kind === 'reverse') showRecall(root, content, s, item, onRated, pos);
-    else showPhoto(root, content, s, item, onRated, pos);
+    else showPhoto(root, content, s, item, onRated, pos, own);
     window.scrollTo(0, 0);
   };
 
@@ -179,8 +187,8 @@ function verdict(correct, rightLabel, yours) {
 }
 
 // ----- photo card -----
-function showPhoto(root, content, s, item, onRated, pos) {
-  const photo = pickPhoto(content, item.card);
+function showPhoto(root, content, s, item, onRated, pos, own) {
+  const photo = pickPhoto(content, item.card, own);
   const choices = choicesFor(s, content);
   root.innerHTML = `
     ${header(item, 'Name this tree', pos)}
@@ -208,7 +216,7 @@ function showPhoto(root, content, s, item, onRated, pos) {
       ${photo ? `<p class="credit">Photo: ${esc(photo.credit === 'no rights reserved' ? 'CC0' : photo.credit)} · ${esc(photo.source)}</p>` : ''}
       ${nextBar(correct)}
     `;
-    bindNext(root, item, onRated, { correct, answer: yours || null, mode, photo: photo && photo.file });
+    bindNext(root, item, onRated, { correct, answer: yours || null, mode, photo: photo && photoKey(photo) });
   };
 
   area.addEventListener('click', (e) => {

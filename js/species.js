@@ -2,6 +2,7 @@
 // and a "Needs check / Verified" button on every drafted item.
 import { checkItems, verifiedMap, isVerified, toggleVerified, featureLabel, GROUP_LABEL, largestText, fingerprint } from './content.js';
 import { esc, checkChip, toast } from './ui.js';
+import { ownPhotos } from './observe.js';
 
 const ROLE_LABEL = { leaf: 'Leaf', bark: 'Bark', form: 'Form', flower: 'Flower', fruit: 'Fruit', seasonal: 'Seasonal' };
 
@@ -12,7 +13,7 @@ export async function speciesView(root, content, id, section) {
     return;
   }
   const loc = content.locations[s.id] || { count: 0, spots: [] };
-  const photos = content.photos[s.id] || [];
+  const photos = [...((await ownPhotos())[s.id] || []), ...(content.photos[s.id] || [])];
   const items = checkItems(s, content.locations);
   const byPath = new Map(items.map((i) => [i.key.split('|')[1], i]));
   const vmap = await verifiedMap();
@@ -33,7 +34,7 @@ export async function speciesView(root, content, id, section) {
     <figure class="slide">
       <img src="${esc(p.file)}" alt="${esc(s.common)}: ${esc(ROLE_LABEL[p.role] || p.role)}" loading="lazy">
       <span class="role">${esc(ROLE_LABEL[p.role] || p.role)}</span>
-      <figcaption><a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.credit === 'no rights reserved' ? 'CC0' : p.credit)} · ${esc(p.source)}</a></figcaption>
+      <figcaption>${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.credit === 'no rights reserved' ? 'CC0' : p.credit)} · ${esc(p.source)}</a>` : `<span class="own-credit">${esc(p.credit)}</span>`}</figcaption>
     </figure>`).join('');
 
   root.innerHTML = `

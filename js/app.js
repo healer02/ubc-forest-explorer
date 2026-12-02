@@ -5,6 +5,7 @@ import { todayView } from './today.js';
 import { speciesView } from './species.js';
 import { progressView } from './progress.js';
 import { reviewView } from './review.js';
+import { observeView } from './observe.js';
 import { esc, toast } from './ui.js';
 
 import { APP_VERSION } from './ui.js';
@@ -18,7 +19,7 @@ const placeholder = (title, text) => async (root) => {
 const ROUTES = {
   today: { tab: 'today', view: todayView },
   review: { tab: 'review', view: reviewView, focus: true },
-  add: { tab: 'add', view: placeholder('Add observation', 'Camera photo, species, GPS and a short note arrive in Step 4.') },
+  add: { tab: 'add', view: observeView },
   progress: { tab: 'progress', view: progressView },
   species: { tab: 'progress', view: speciesView },
 };
