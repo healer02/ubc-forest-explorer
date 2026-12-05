@@ -357,3 +357,14 @@ button.cta { border: 0; width: 100%; cursor: pointer; }
 .restore-confirm { display: grid; gap: 10px; padding: 14px; border-radius: 14px; background: var(--again-bg); }
 .confirm-row { display: flex; gap: 12px; align-items: center; }
 .cta.danger { background: var(--again); color: #fff; flex: 1; box-shadow: none; }
+
+/* photo-grid recall questions */
+.hl { color: var(--accent); }
+.ptiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ptile { position: relative; padding: 0; border: 3px solid transparent; border-radius: 14px; overflow: hidden; background: var(--surface-2); cursor: pointer; }
+.ptile img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.ptile-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 8px; font: 700 13px var(--font-body); color: #fff; background: rgb(10 20 14 / 70%); text-align: left; }
+.ptile.is-right { border-color: var(--good); }
+.ptile.is-wrong { border-color: var(--again); }
+.ptile:disabled { cursor: default; }
+.screen-review .recall-card { padding: 14px 16px; }

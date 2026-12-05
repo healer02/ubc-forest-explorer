@@ -1,6 +1,6 @@
 // Service worker: makes the app open and work offline on campus.
 // Bump VERSION whenever app files change so phones pick up the update.
-const VERSION = '0.7.0';
+const VERSION = '0.8.0';
 const SHELL = `ufe-shell-${VERSION}`;
 const PHOTOS = 'ufe-photos-v2';
 const SHELL_FILES = [

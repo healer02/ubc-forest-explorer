@@ -13,7 +13,7 @@ import { getAll, getMeta, setMeta } from './db.js';
 import { dayNumber } from './content.js';
 
 export const NEW_SPECIES_PER_DAY = 2;  // new species introduced per day
-export const SESSION_MAX = 20;         // cards per session (about 5 minutes)
+export const DAILY_MAX = 10;           // questions per day in total, across all sessions
 export const MASTERED_DAYS = 21;       // both cards spaced 3+ weeks apart = mastered
 export const FAMILIAR_DAYS = 7;
 
@@ -133,12 +133,19 @@ export async function countIntroduced() {
   await setMeta('introduced', { day: today, count });
 }
 
+// Today's plan: at most DAILY_MAX questions a day. Due cards (most overdue
+// first) come before new species, and a new species is only started when
+// there is room for it (about 3 questions: first try plus learning repeats).
 export async function studyPlan(content, now = Date.now()) {
-  const cards = await getAll('cards');
+  const [cards, reviews] = await Promise.all([getAll('cards'), getAll('reviews')]);
+  const today = dayNumber(new Date(now));
+  const answeredToday = reviews.filter((r) => dayNumber(new Date(r.at)) === today).length;
+  const remaining = Math.max(0, DAILY_MAX - answeredToday);
   const started = new Set(cards.map((c) => c.speciesId));
   const due = cards.filter((c) => c.due <= now).sort((a, b) => a.due - b.due);
   const slots = await newSlotsToday();
-  const fresh = introductionOrder(content).filter((s) => !started.has(s.id)).slice(0, slots);
+  const room = Math.max(0, Math.floor((remaining - due.length) / 3));
+  const fresh = introductionOrder(content).filter((s) => !started.has(s.id)).slice(0, Math.min(slots, room));
   const nextDue = cards.filter((c) => c.due > now).reduce((m, c) => Math.min(m, c.due), Infinity);
-  return { cards, due, fresh, nextDue, total: Math.min(SESSION_MAX, due.length + fresh.length) };
+  return { cards, due, fresh, nextDue, answeredToday, remaining, total: Math.min(remaining, due.length + fresh.length) };
 }

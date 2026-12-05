@@ -2,7 +2,7 @@
 // 3 ID features), rated Again / Hard / Good / Easy.
 import { get, put } from './db.js';
 import { featureLabel } from './content.js';
-import { studyPlan, newCard, schedule, countIntroduced, SESSION_MAX } from './scheduler.js';
+import { studyPlan, newCard, schedule, countIntroduced, DAILY_MAX } from './scheduler.js';
 import { esc } from './ui.js';
 import { ownPhotos } from './observe.js';
 
@@ -98,18 +98,19 @@ export async function reviewView(root, content) {
   const own = await ownPhotos();
   const queue = plan.due.map((card) => ({ card, isNew: false }));
   for (const s of plan.fresh) queue.push({ card: newCard(s.id, 'photo'), isNew: true });
-  queue.splice(SESSION_MAX);
+  const budget = plan.remaining;
+  queue.splice(budget);
   const tally = { done: 0, photoAsked: 0, photoRight: 0, newNames: [] };
 
-  if (!queue.length) return caughtUp(root, plan.nextDue);
+  if (!queue.length) return caughtUp(root, plan.nextDue, plan.remaining === 0);
 
   const next = () => {
     if (!queue.length) return finished(root, content, tally);
     const item = queue.shift();
     const s = content.byId.get(item.card.speciesId);
     if (!s) return next();
-    const pos = `${tally.done + 1} of ${tally.done + queue.length + 1}`;
-    if (item.card.kind === 'reverse') showRecall(root, content, s, item, onRated, pos);
+    const pos = `${plan.answeredToday + tally.done + 1} of ${DAILY_MAX}`;
+    if (item.card.kind === 'reverse') showRecall(root, content, s, item, onRated, pos, own);
     else showPhoto(root, content, s, item, onRated, pos, own);
     window.scrollTo(0, 0);
   };
@@ -143,7 +144,7 @@ export async function reviewView(root, content) {
       if (extra.correct) tally.photoRight++;
     }
     // Cards still in learning come back later in this session.
-    if (after.state === 'learning' && after.due - now < 20 * 60 * 1000) {
+    if (after.state === 'learning' && after.due - now < 20 * 60 * 1000 && tally.done + queue.length < budget) {
       queue.push({ card: after, isNew: false });
     }
     next();
@@ -251,102 +252,103 @@ function showPhoto(root, content, s, item, onRated, pos, own) {
   });
 }
 
-// ----- recall card: three multiple-choice formats, picked at random -----
-// Statements come from the species' 3 key ID features. Names inside a
-// statement are hidden as "this tree" so the text doesn't give the answer away.
+// ----- recall card: always pictures, never text alone -----
+// Two formats, picked at random, each a 2x2 grid of photos of the SAME kind
+// (all bark, all leaves...) from the species and three look-alikes:
+//   "Which photo shows Douglas-fir bark?"
+//   "Which tree matches this description?" (one key ID feature as the clue)
+// After you answer, every photo is labelled and the key feature is shown
+// next to the picture it describes.
 function mask(text, sp) {
   let t = text;
   const [genus, epithet] = sp.botanical.replace(' × ', ' x ').split(' ').filter((w) => w !== 'x');
   for (const n of [sp.common, sp.botanical, genus, epithet, sp.common.replace(/\s*\(.*?\)\s*/g, ' ').trim()]) {
     if (n && n.length > 3) t = t.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), 'this tree');
   }
-  // drop asides such as "(hence 'heterophylla', ...)" that would give the name away
   return t.replace(/\s*\([^)]*this tree[^)]*\)/g, '');
 }
 
-function distractorSpecies(s, content, n) {
-  const ids = [];
-  for (const id of shuffle(lookalikeIds(s, content))) if (ids.length < n) ids.push(id);
-  for (const o of shuffle(content.species.filter((o) => o.group === s.group && o.id !== s.id))) if (ids.length < n && !ids.includes(o.id)) ids.push(o.id);
-  for (const o of shuffle(content.species.filter((o) => o.id !== s.id))) if (ids.length < n && !ids.includes(o.id)) ids.push(o.id);
-  return ids.map((id) => content.byId.get(id));
+const PART_PHRASE = {
+  leaf: (n) => `${n} leaves`, bark: (n) => `${n} bark`, form: (n) => `a whole ${n}`,
+  flower: (n) => `${n} flowers`, fruit: (n) => `${n} fruit or cones`, seasonal: (n) => `${n} in seasonal colour`,
+};
+
+function photosOf(content, own, spId, role) {
+  return [...(own[spId] || []), ...(content.photos[spId] || [])].filter((p) => p.role === role);
 }
+const pickOne = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-// A feature of `other` of the same type as `type` if it has one, else any of its features.
-function featureLike(other, type) {
-  const same = other.id_features.filter((f) => f.type === type && f.text);
-  const pool = same.length ? same : other.id_features.filter((f) => f.text);
-  return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function showRecall(root, content, s, item, onRated, pos) {
-  const feats = s.id_features.filter((f) => f.text);
-  const feat = feats[Math.floor(Math.random() * feats.length)];
-  const formats = ['which-tree', 'true-false', 'which-feature'];
-  const format = formats[Math.floor(Math.random() * formats.length)];
-  const label = (f, sp) => `<b>${esc(featureLabel(f.type, sp.group))}</b> ${esc(mask(f.text, sp))}`;
-  let prompt, options, correctIdx, explain;
-
-  if (format === 'which-tree') {
-    const opts = shuffle([s, ...distractorSpecies(s, content, 3)]);
-    prompt = `<p class="q-kicker">Which tree is this?</p><blockquote class="statement">${label(feat, s)}</blockquote>`;
-    options = opts.map((o) => esc(o.common));
-    correctIdx = opts.indexOf(s);
-    explain = (i) => (i === correctIdx ? '' : `That statement describes <b>${esc(s.common)}</b>.`);
-  } else if (format === 'true-false') {
-    const isTrue = Math.random() < 0.5;
-    const other = distractorSpecies(s, content, 1)[0];
-    const f = isTrue ? feat : featureLike(other, feat.type);
-    prompt = `<p class="q-kicker">True or false? This describes <b>${esc(s.common)}</b>.</p><blockquote class="statement">${label(f, isTrue ? s : other)}</blockquote>`;
-    options = ['True', 'False'];
-    correctIdx = isTrue ? 0 : 1;
-    explain = () => (isTrue ? `True: that statement describes <b>${esc(s.common)}</b>.` : `False: that statement describes <b>${esc(other.common)}</b>.`);
-  } else {
-    const others = distractorSpecies(s, content, 3);
-    const rows = shuffle([{ sp: s, f: feat }, ...others.map((o) => ({ sp: o, f: featureLike(o, feat.type) }))])
-      .filter((r, i, a) => a.findIndex((x) => x.f.text === r.f.text) === i);
-    prompt = `<p class="q-kicker">Which of these belongs to <b>${esc(s.common)}</b>?</p>`;
-    options = rows.map((r) => label(r.f, r.sp));
-    correctIdx = rows.findIndex((r) => r.sp.id === s.id);
-    explain = (i) => (i === correctIdx ? '' : `The one you picked describes <b>${esc(rows[i].sp.common)}</b>.`);
+// Up to 3 other species that have a photo of `role`: look-alikes first, then same group, then any.
+function rivalsWith(s, content, own, role) {
+  const order = [...shuffle(lookalikeIds(s, content)).map((id) => content.byId.get(id)),
+    ...shuffle(content.species.filter((o) => o.group === s.group)), ...shuffle(content.species)];
+  const out = [];
+  for (const o of order) {
+    if (o.id === s.id || out.includes(o)) continue;
+    if (photosOf(content, own, o.id, role).length) out.push(o);
+    if (out.length === 3) break;
   }
+  return out;
+}
+
+function showRecall(root, content, s, item, onRated, pos, own) {
+  // roles this species can be quizzed on: it has a photo of that part, and 3 rivals do too
+  const usable = ['leaf', 'bark', 'form', 'flower', 'fruit', 'seasonal']
+    .filter((r) => photosOf(content, own, s.id, r).length && rivalsWith(s, content, own, r).length === 3);
+  if (!usable.length) return showPhoto(root, content, s, item, onRated, pos, own); // fallback
+  const describable = s.id_features.filter((f) => f.text && usable.includes(f.type));
+  const useClue = describable.length && Math.random() < 0.5;
+  const feat = useClue ? pickOne(describable) : null;
+  const role = feat ? feat.type : pickOne(usable);
+  const tiles = shuffle([s, ...rivalsWith(s, content, own, role)]).map((sp) => ({ sp, photo: pickOne(photosOf(content, own, sp.id, role)) }));
+  const correctIdx = tiles.findIndex((t) => t.sp.id === s.id);
+  const caption = s.id_features.find((f) => f.type === role && f.text);
+  const phrase = (PART_PHRASE[role] || ((n) => n))(`<span class="hl">${esc(s.common)}</span>`);
 
   root.innerHTML = `
-    ${header(item, 'Recall', pos)}
-    <div class="recall-card">${prompt}</div>
+    ${header(item, feat ? 'Match the description' : 'Spot the tree', pos)}
+    <div class="recall-card">
+      ${feat
+        ? `<p class="q-kicker">Which tree matches this?</p><blockquote class="statement"><b>${esc(featureLabel(feat.type, s.group))}</b>${esc(mask(feat.text, s))}</blockquote>`
+        : `<p class="q-kicker">Which photo shows ${phrase}?</p>`}
+    </div>
     <div class="answer-area">
-      <div class="${format === 'true-false' ? 'choices' : 'choices stack'}">
-        ${options.map((o, i) => `<button type="button" class="choice ${format === 'which-feature' ? 'text-choice' : ''}" data-i="${i}">${o}</button>`).join('')}
+      <div class="ptiles">
+        ${tiles.map((t, i) => `<button type="button" class="ptile" data-i="${i}" aria-label="Photo ${i + 1}">
+          <img src="${esc(t.photo.file)}" alt="" loading="eager"><span class="ptile-name" hidden>${esc(t.sp.common)}</span></button>`).join('')}
       </div>
     </div>`;
   const area = root.querySelector('.answer-area');
   area.addEventListener('click', (e) => {
-    const b = e.target.closest('.choice');
+    const b = e.target.closest('.ptile');
     if (!b || b.disabled) return;
     const i = Number(b.dataset.i);
     const correct = i === correctIdx;
-    area.querySelectorAll('.choice').forEach((x, j) => {
+    area.querySelectorAll('.ptile').forEach((x, j) => {
       x.disabled = true;
+      x.querySelector('.ptile-name').hidden = false;
       if (j === correctIdx) x.classList.add('is-right');
       else if (j === i) x.classList.add('is-wrong');
     });
-    const note = explain(i);
+    const shown = feat ? null : caption; // the clue is already on screen for 'match the description'
     area.insertAdjacentHTML('beforeend', `
-      ${verdict(correct, note ? `<p>${note}</p>` : '')}
+      ${verdict(correct, `<p><b>${esc(s.common)}</b>${correct ? '' : ` is the one outlined in green; you picked ${esc(tiles[i].sp.common)}`}.</p>`)}
+      ${shown ? `<div class="tell"><h3>${esc(s.common)} · ${esc(featureLabel(shown.type, s.group))}</h3><p>${esc(shown.text)}</p></div>` : ''}
       ${nextBar(correct)}`);
-    bindNext(root, item, onRated, { correct, answer: b.textContent.trim().slice(0, 120), mode: format });
+    bindNext(root, item, onRated, { correct, answer: tiles[i].sp.common, mode: feat ? 'match-description' : 'spot-the-tree' });
   });
 }
 
 // ----- end states -----
-function caughtUp(root, nextDue) {
+function caughtUp(root, nextDue, capReached) {
   const when = Number.isFinite(nextDue)
     ? new Date(nextDue).toLocaleString('en-CA', { weekday: 'long', hour: 'numeric', minute: '2-digit' })
     : null;
   root.innerHTML = `
-    <header class="page-head"><h1>All caught up</h1></header>
+    <header class="page-head"><h1>${capReached ? 'Done for today' : 'All caught up'}</h1></header>
     <div class="placeholder">
-      <p>No cards are due and today’s new species are done.${when ? ` Next review: ${esc(when)}.` : ''}</p>
+      <p>${capReached ? `You’ve answered today’s ${DAILY_MAX} questions. Anything still due waits until tomorrow.`
+        : `Nothing is due right now.${when ? ` Next review: ${esc(when)}.` : ''}`}</p>
       <a class="cta secondary" href="#/today">Back to Today</a>
     </div>`;
 }

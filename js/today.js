@@ -1,6 +1,6 @@
 // Today: dashboard, species of the day, today's controversy, Start review.
 import { getAll, count } from './db.js';
-import { studyPlan, masteryLevel, cardsBySpecies } from './scheduler.js';
+import { studyPlan, masteryLevel, cardsBySpecies, DAILY_MAX } from './scheduler.js';
 import { speciesOfDay, controversyOfDay, checkItems, verifiedMap, isVerified, dayNumber } from './content.js';
 import { esc, checkChip, firstPhoto } from './ui.js';
 
@@ -16,7 +16,7 @@ export async function dashboardStats(content) {
   let streak = 0;
   while (days.has(d)) { streak++; d--; }
 
-  return { mastered, total: content.species.length, due, fresh: plan.fresh.length, session: plan.total, observations, streak };
+  return { mastered, total: content.species.length, due, fresh: plan.fresh.length, session: plan.total, answeredToday: plan.answeredToday, observations, streak };
 }
 
 export async function todayView(root, content) {
@@ -64,8 +64,8 @@ export async function todayView(root, content) {
 
     <div class="cta-wrap">
       ${st.session
-        ? `<a class="cta" href="#/review">Start review<small>${st.session} ${st.session === 1 ? 'card' : 'cards'} · about ${Math.max(1, Math.round(st.due * 0.25 + st.fresh * 0.75))} min</small></a>`
-        : '<a class="cta secondary" href="#/review">All caught up<small>Nothing due right now</small></a>'}
+        ? `<a class="cta" href="#/review">${st.answeredToday ? 'Continue review' : 'Start review'}<small>${st.session} ${st.session === 1 ? 'question' : 'questions'} left today · about ${Math.max(1, Math.round(st.session * 0.3))} min</small></a>`
+        : `<a class="cta secondary" href="#/review">${st.answeredToday >= DAILY_MAX ? 'Done for today' : 'All caught up'}<small>${st.answeredToday >= DAILY_MAX ? `${DAILY_MAX} of ${DAILY_MAX} questions answered` : 'Nothing due right now'}</small></a>`}
     </div>
   `;
 }
